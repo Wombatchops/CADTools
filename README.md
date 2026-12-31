@@ -19,6 +19,8 @@ v1 is the **structure release**. It gives:
 
 Section-by-section mapping and open questions: [`docs/STRUCTURE_v1.md`](docs/STRUCTURE_v1.md).
 
+**AutoCAD ribbon (plan only):** [`docs/DP_Ribbon_Plan_v1.md`](docs/DP_Ribbon_Plan_v1.md) — Design Process ribbon for AutoCAD and its verticals: layout, file locations, deployment and updates, user custom tools, Studio links, Microsoft sign-in.
+
 ## Header
 
 | Item | Type | Colour | Does |
