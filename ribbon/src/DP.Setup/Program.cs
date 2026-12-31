@@ -5,6 +5,8 @@
 //   /uninstall     remove the ribbon
 //   /scan          only write the report of existing AutoCAD customisation; change nothing
 //   /clean         after installing, back up and remove the items in the report (asks first)
+//   /profile       AutoCAD switches to a clean "DP - <name>" copy of its profile at every start
+//   /noprofile     turn that off again (or type DPPROFILEUNDO in AutoCAD)
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -55,6 +57,9 @@ namespace DP.Setup
                 }
 
                 Install();
+                string marker = Path.Combine(AppData, "DesignProcess", "CADTools", "profile.auto");
+                if (sw.Contains("profile")) { Directory.CreateDirectory(Path.GetDirectoryName(marker)); File.WriteAllText(marker, "Created by DPRibbonSetup /profile. Delete this file to stop AutoCAD switching to the DP profile."); }
+                if (sw.Contains("noprofile") && File.Exists(marker)) File.Delete(marker);
                 List<Finding> found = Customisation.Scan();
                 string reportPath = WriteReport(found);
                 string msg = "Design Process ribbon v" + version + " installed.\nStart AutoCAD and type DPSPIKE.";
@@ -78,6 +83,7 @@ namespace DP.Setup
                 {
                     msg += "\n\n" + found.Count + " existing AutoCAD customisation item(s) were found and left alone.\nReport: " + reportPath;
                 }
+                if (File.Exists(marker)) msg += "\n\nClean DP profile: ON. AutoCAD will switch to a \"DP - ...\" copy of its profile when it starts.";
                 Tell(msg, false);
                 return 0;
             }

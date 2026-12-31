@@ -20,6 +20,7 @@ namespace DP.Loader
         public static AuthConfig Config = new AuthConfig();
         public static AuthOutcome Auth = AuthOutcome.Pending();
         public static IntPtr MainHwnd = IntPtr.Zero;
+        public static string Version = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         public static string Dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
         /// Tools run when sign-in passed, or when the config says not to enforce yet (spike default).
@@ -47,7 +48,8 @@ namespace DP.Loader
             // One per-user copy wins, so the IDs are typed once and survive updates.
             string userCfg = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DesignProcess", "CADTools", "dp.auth.json");
             State.Config = AuthConfig.Load(File.Exists(userCfg) ? userCfg : Path.Combine(State.Dir, "dp.auth.json"));
-            Log.Write("Loader 0.1.0 started from " + State.Dir + " on " + RuntimeInformation.FrameworkDescription);
+            Log.Write("Loader " + State.Version + " started from " + State.Dir + " on " + RuntimeInformation.FrameworkDescription);
+            if (DpProfile.Auto) DpProfile.Apply(false);
             RibbonSpike.Hook();
             AcApp.DocumentManager.DocumentActivated += (s, e) => Tools.EnsureLoaded(e.Document);
             Gate.Check(false);

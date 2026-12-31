@@ -23,13 +23,13 @@ namespace DP.Loader
             Editor ed = AcApp.DocumentManager.MdiActiveDocument.Editor;
             var lines = new List<string>();
             lines.Add("---- DP spike report ----");
-            lines.Add("Loader          : 0.1.0  (" + State.Dir + ")");
+            lines.Add("Loader          : " + State.Version + "  (" + State.Dir + ")");
             lines.Add(".NET runtime    : " + RuntimeInformation.FrameworkDescription);
             lines.Add("Product (reg)   : " + Product.RegistryName());
             lines.Add("Product (guess) : " + Product.Guess());
             lines.Add("ACADVER         : " + Var("ACADVER") + "   PRODUCT: " + Var("PRODUCT") + "   PROGRAM: " + Var("PROGRAM"));
             lines.Add("COLORTHEME      : " + Var("COLORTHEME") + "  (0 dark, 1 light)");
-            lines.Add("WSCURRENT       : " + Var("WSCURRENT"));
+            lines.Add("WSCURRENT       : " + Var("WSCURRENT") + "   Profile: " + Var("CPROFILE") + "   DP profile auto: " + DpProfile.Auto);
             lines.Add("Windows user    : " + Environment.UserDomainName + "\\" + Environment.UserName + "   LOGINNAME: " + Var("LOGINNAME"));
             lines.Add("Autodesk ID     : ONLINEUSERID=" + Var("ONLINEUSERID") + "   ONLINEUSERNAME=" + Var("ONLINEUSERNAME"));
             lines.Add("Microsoft       : " + State.Auth.Status + "  " + State.Auth.User);
@@ -39,6 +39,14 @@ namespace DP.Loader
             lines.Add("-------------------------");
             foreach (string l in lines) { ed.WriteMessage("\n" + l); Log.Write(l); }
         }
+
+        /// DPPROFILE - copy the current profile to "DP - <name>", switch to it and strip the copy.
+        [CommandMethod("DPPROFILE")]
+        public void Profile() { DpProfile.Apply(true); }
+
+        /// DPPROFILEUNDO - go back to the profile that was in use before.
+        [CommandMethod("DPPROFILEUNDO")]
+        public void ProfileUndo() { DpProfile.Undo(); }
 
         /// DPSIGNIN - Microsoft sign-in with a prompt if Windows cannot do it silently.
         [CommandMethod("DPSIGNIN")]

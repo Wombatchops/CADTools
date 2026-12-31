@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DP ribbon spike v0.1.0. Platform="AutoCAD*" is intended to cover AutoCAD and the
+<!-- DP ribbon spike v0.2.0. Platform="AutoCAD*" is intended to cover AutoCAD and the
      AutoCAD-based verticals (Advance Steel, MEP, Plant 3D, Civil 3D) - spike test T1 proves it. -->
-<ApplicationPackage SchemaVersion="1.0" AppVersion="0.1.0"
+<ApplicationPackage SchemaVersion="1.0" AppVersion="0.2.0"
     Name="Design Process CAD Tools" Description="Design Process ribbon and tools (Phase 0 spike)"
     Author="Design Process"
     ProductCode="{6E0B6B0A-6C56-4D0B-9B5E-3D1F0C7A1D01}" UpgradeCode="{B0C0A5E4-0E6D-4E55-8F0B-4D5E2B8C7A02}">
@@ -9,19 +9,19 @@
 
   <Components Description="AutoCAD 2021-2024 (.NET Framework 4.8)">
     <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3" />
-    <ComponentEntry AppName="DPLoader" Version="0.1.0" ModuleName="./Contents/net48/DP.Loader.dll"
+    <ComponentEntry AppName="DPLoader" Version="0.2.0" ModuleName="./Contents/net48/DP.Loader.dll"
         AppDescription="Design Process loader" LoadOnAutoCADStartup="True" />
   </Components>
 
   <Components Description="AutoCAD 2025-2026 (.NET 8)">
     <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1" />
-    <ComponentEntry AppName="DPLoader" Version="0.1.0" ModuleName="./Contents/net8/DP.Loader.dll"
+    <ComponentEntry AppName="DPLoader" Version="0.2.0" ModuleName="./Contents/net8/DP.Loader.dll"
         AppDescription="Design Process loader" LoadOnAutoCADStartup="True" />
   </Components>
 
   <Components Description="AutoCAD 2027 (.NET 10)">
     <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.0" />
-    <ComponentEntry AppName="DPLoader" Version="0.1.0" ModuleName="./Contents/net10/DP.Loader.dll"
+    <ComponentEntry AppName="DPLoader" Version="0.2.0" ModuleName="./Contents/net10/DP.Loader.dll"
         AppDescription="Design Process loader" LoadOnAutoCADStartup="True" />
   </Components>
 </ApplicationPackage>
