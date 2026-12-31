@@ -1,0 +1,21 @@
+name: Ribbon spike build
+on:
+  push:
+    paths: ['ribbon/**', '.github/workflows/ribbon-spike.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: ./ribbon/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DPRibbonSetup
+          path: ribbon/dist/DPRibbonSetup_v*.exe
+          if-no-files-found: error

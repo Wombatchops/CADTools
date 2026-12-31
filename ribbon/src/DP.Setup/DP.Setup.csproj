@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Single-file installer. .NET Framework 4.8 is part of Windows 10/11, so the exe needs nothing installed. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>DPRibbonSetup</AssemblyName>
+    <RootNamespace>DP.Setup</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>10.0</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <!-- build.sh zips the bundle to this path before compiling -->
+    <EmbeddedResource Include="..\..\dist\DesignProcess.bundle.zip" LogicalName="bundle.zip" />
+  </ItemGroup>
+</Project>

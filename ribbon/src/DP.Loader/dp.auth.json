@@ -1,0 +1,6 @@
+{
+  "tenantId": "PUT-DESIGN-PROCESS-TENANT-ID-HERE",
+  "clientId": "PUT-APP-REGISTRATION-CLIENT-ID-HERE",
+  "domain": "designprocess.net.au",
+  "enforce": false
+}

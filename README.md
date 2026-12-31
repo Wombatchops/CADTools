@@ -19,7 +19,7 @@ v1 is the **structure release**. It gives:
 
 Section-by-section mapping and open questions: [`docs/STRUCTURE_v1.md`](docs/STRUCTURE_v1.md).
 
-**AutoCAD ribbon (plan only):** [`docs/DP_Ribbon_Plan_v1.md`](docs/DP_Ribbon_Plan_v1.md) — Design Process ribbon for AutoCAD and its verticals: layout, file locations, deployment and updates, user custom tools, Studio links, Microsoft sign-in.
+**AutoCAD ribbon (Phase 0 spike, untested in AutoCAD):** code in [`ribbon/`](ribbon/), test sheet [`docs/DP_Ribbon_Spike_v1.md`](docs/DP_Ribbon_Spike_v1.md), plan [`docs/DP_Ribbon_Plan_v2.md`](docs/DP_Ribbon_Plan_v2.md) — Design Process ribbon for AutoCAD and its verticals: layout, file locations, deployment and updates, user custom tools, Studio links, Microsoft sign-in.
 
 ## Header
 
